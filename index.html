@@ -795,7 +795,7 @@
       <div class="feature-card">
         <div class="feature-icon">🔔</div>
         <h3>Instant Booking Alerts</h3>
-        <p>Ziggy texts your customers back and books the job. You get notified of every new booking.</p>
+        <p>Ziggy texts your customers back and books the job. You get notified of every new booking. Text customers about visits (with consent).</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">📊</div>
@@ -888,7 +888,7 @@
   <div class="container">
     <div class="cta-box">
       <h2>Get early access</h2>
-      <p>ZiggyBook is opening to a small group of lawn-care and landscape crews first. Join the list and we'll email you when a spot opens.</p>
+      <p>ZiggyBook is opening to a small group of lawn-care and landscape crews first. Join the list to be first in line when a spot opens.</p>
       <label class="signup-label" for="wl-email">Email address</label>
       <form class="signup-form" id="waitlist-form"
             action="https://api.astridagent.ai/api/waitlist" method="POST"
@@ -904,7 +904,7 @@
         <button type="submit">Join the list →</button>
       </form>
       <p class="signup-status" id="signup-status" role="status" aria-live="polite"></p>
-      <p class="signup-note">No spam. We'll only email you about your early-access spot.</p>
+      <p class="signup-note">No spam. Your email is used only for early access.</p>
     </div>
   </div>
 </section>
@@ -978,7 +978,7 @@ function handleSignup(e) {
     if (res.ok) {
       btn.textContent = 'You\'re on the list!';
       btn.style.background = 'var(--amber)';
-      status.textContent = 'Thanks! We\'ll email you when your spot opens.';
+      status.textContent = 'Thanks! You\'re on the list.';
       return;
     }
     if (res.status === 422) {
