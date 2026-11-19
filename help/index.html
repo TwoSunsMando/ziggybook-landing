@@ -10,27 +10,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/policy-style.css">
 </head>
-<body>
+<body class="help-page">
   <div class="page">
     <header class="mast">
-      <div class="logo-mark">Z</div>
-      <div class="wordmark">Ziggy<span class="accent">Book</span></div>
+      <a class="brand" href="/" aria-label="ZiggyBook home">
+        <span class="logo-mark" aria-hidden="true">Z</span>
+        <span class="wordmark">Ziggy<span class="accent">Book</span></span>
+      </a>
+      <a class="open-app" href="https://app.ziggybook.ai/">Open ZiggyBook</a>
     </header>
 
     <div class="eyebrow">Help</div>
     <h1>ZiggyBook Help</h1>
 
-    <p>How-to guides for business owners using ZiggyBook.</p>
+    <p>Guides are on the way. Need a hand now? We answer by email.</p>
 
     <!--
       QUEUE #27 publishing rule: list an article here (and add help/<slug>.html)
       only when it is Randy-verified AND Maya-polished. Then flip that slug to
       true in ziggybook-dashboard src/lib/helpLinks.js. Unpublished links from
-      the app land on this page.
+      the app land on this page. An unknown /help/<slug> is a 404 (QUEUE #65).
       Published articles: none yet.
     -->
 
-    <p>Need help with something not listed here? <a href="/contact">Contact us</a>.</p>
+    <p class="help-line"><a href="/contact">Contact us</a></p>
 
     <footer class="foot">
       <a href="/">ZiggyBook</a>

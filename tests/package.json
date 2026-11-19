@@ -1,0 +1,13 @@
+{
+  "name": "ziggybook-landing-tests",
+  "private": true,
+  "description": "Dev-only checks for the landing site (QUEUE #65). Never shipped: the Dockerfile copies the site's files one by one.",
+  "scripts": {
+    "test": "bash ./with-site.sh bash -c 'bash ./help-nginx.sh && npx playwright test'",
+    "test:nginx": "bash ./help-nginx.sh",
+    "test:layout": "bash ./with-site.sh npx playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.59.1"
+  }
+}

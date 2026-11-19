@@ -162,3 +162,70 @@ footer.foot a { border-bottom: none; }
 @media (max-width: 640px) {
   .page { padding: 32px 20px 64px; }
 }
+
+/* ── Help pages only (QUEUE #65): <body class="help-page"> ────────────────
+   /help and the "Guide not found" page. Everything here is scoped to that
+   class, so /privacy, /terms, /contact and the SMS pages keep their header
+   and footer exactly as they are. Existing tokens only. */
+
+/* Header: the logo and wordmark link home on the left; ONE text link,
+   "Open ZiggyBook", on the right, on the same row at every width. */
+.help-page header.mast { justify-content: space-between; }
+.help-page .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  color: var(--text-primary);
+  border-bottom: none;
+}
+.help-page .brand:hover { color: var(--text-primary); }
+.help-page .logo-mark { flex: 0 0 auto; }
+.help-page .open-app {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  white-space: nowrap;
+  font-size: 15px;
+  font-weight: 600;
+  border-bottom: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* A line that is one link ("Contact us", "See all help"): a 44px target.
+   Underlined on the text itself; the site's dotted bottom border would
+   sit at the bottom of the 44px box, well below the words. */
+.help-page .help-line a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Footer: --text-secondary (7.5:1 on the page) instead of --text-muted
+   (about 4.1:1), 44px targets, and an underline so a link is not told
+   from the plain text beside it by nothing at all. */
+.help-page footer.foot {
+  align-items: center;
+  row-gap: 0;
+  color: var(--text-secondary);
+}
+.help-page footer.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.help-page footer.foot a:hover { color: var(--amber); }
+
+.help-page a:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
