@@ -1,0 +1,49 @@
+name: Help page checks
+
+# QUEUE #65: builds this repo's own Docker image, runs it on 127.0.0.1 and
+# checks (1) how nginx answers the help paths, with curl, and (2) the help
+# pages' header, footer and "Guide not found" page, with Playwright at a
+# phone and a desktop width. It never talks to the live site.
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  help:
+    # Pinned like the dashboard's smoke job: ubuntu-latest moved to 26.04,
+    # where Playwright 1.59.1 cannot install its browsers.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: tests/package-lock.json
+
+      - name: Install test dependencies
+        working-directory: tests
+        run: npm ci
+
+      - name: Install Playwright browsers
+        working-directory: tests
+        run: npx playwright install --with-deps chromium webkit
+
+      - name: nginx checks, then layout checks
+        working-directory: tests
+        run: npm test
+
+      - name: Upload test artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: help-test-results
+          path: tests/test-results/
+          retention-days: 7
