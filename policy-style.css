@@ -81,9 +81,11 @@ h1 {
   margin-bottom: 12px;
 }
 
+/* --text-secondary (7.5:1 on the page) instead of --text-muted (about
+   4.1:1, below the 4.5:1 needed for text this size). */
 .updated {
   font-size: 13px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   margin-bottom: 32px;
 }
 
